@@ -20,7 +20,7 @@ const { href, index, title, titleStroke, veilLabel, veilTitle } = Astro.props;
 
 <a class="over" data-over data-href={href} href={href}>
 	<div class="over__head">
-		<span class="eyebrow">NEXT — {index}</span>
+		<span class="eyebrow">NEXT · {index}</span>
 		<!-- Two labels, one shown per input model. The gesture is wheel-only
 		     (disabled on coarse pointers below), so on touch the block is an
 		     ordinary link and must say so rather than instructing a scroll that
@@ -34,7 +34,9 @@ const { href, index, title, titleStroke, veilLabel, veilTitle } = Astro.props;
 	     continue" — a control that appears broken. Hidden on coarse pointers. -->
 	<div class="over__gauge">
 		<div class="over__bar"><div class="over__fill" data-fill></div></div>
-		<div class="over__pct"><span data-pct>0</span>% — release to continue</div>
+		<!-- Painted by CSS until the gesture starts, so a static read of the page
+		     does not find "0% release to continue" as content. -->
+		<div class="over__pct" aria-hidden="true"><span data-pct></span></div>
 	</div>
 </a>
 
@@ -153,6 +155,12 @@ const { href, index, title, titleStroke, veilLabel, veilTitle } = Astro.props;
 		margin-top: 10px;
 		font: 500 var(--t-mono) "JetBrains Mono", monospace;
 		color: var(--mut);
+	}
+	.over__pct [data-pct]:empty::before {
+		content: "0";
+	}
+	.over__pct::after {
+		content: "% - release to continue";
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -19,6 +19,10 @@ const {
 } = Astro.props;
 
 const items = buildLoop(words, separator);
+// The second copy exists only to make the loop seamless. It paints its word
+// from a data attribute via ::before, so it is not in the page's text: résumé
+// parsers and copy-paste were reading every ticker word twice.
+const half = items.length / 2;
 ---
 
 <div class="ticker">
@@ -27,7 +31,15 @@ const items = buildLoop(words, separator);
 		style={`animation-duration:${duration};animation-direction:${reverse ? "reverse" : "normal"}`}
 		aria-hidden="true"
 	>
-		{items.map((t) => <span class:list={["word", { muted: t.muted }]}>{t.w}</span>)}
+		{
+			items.map((t, i) =>
+				i < half ? (
+					<span class:list={["word", { muted: t.muted }]}>{t.w}</span>
+				) : (
+					<span class:list={["word", { muted: t.muted }]} data-w={t.w} />
+				)
+			)
+		}
 	</div>
 </div>
 
@@ -63,6 +75,9 @@ const items = buildLoop(words, separator);
 
 	.word {
 		color: var(--fg);
+	}
+	.word[data-w]::before {
+		content: attr(data-w);
 	}
 	.ticker__track--mono .word {
 		padding: 0 clamp(18px, 1.6vw, 30px);

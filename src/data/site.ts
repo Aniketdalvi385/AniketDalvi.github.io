@@ -15,6 +15,10 @@ export interface Project {
 	/** Omitted for client/internal work that has no public URL — the row then
 		renders as a static block rather than a dead link. */
 	href?: string | null;
+	/** Secondary destinations (a model card, a write-up) shown under the
+		description. They sit above the row's stretched link, so they stay
+		separately clickable. */
+	links?: { label: string; href: string }[];
 }
 
 export interface Experience {
@@ -46,9 +50,9 @@ export const SITE = {
 	name: "Aniket Dalvi",
 	initials: "AD",
 	role: "Applied AI Engineer",
-	title: "Aniket Dalvi — Applied AI Engineer",
+	title: "Aniket Dalvi - Applied AI Engineer",
 	description:
-		"Applied AI engineer shipping production LLM systems, RAG pipelines, and full-stack platforms. I measure what I build and publish the results.",
+		"Applied AI engineer building RAG, tool-calling and voice agents, evals and fine-tuned models for enterprise clients. I measure what I build and publish the results.",
 	year: 2026,
 } as const;
 
@@ -64,109 +68,121 @@ export const NAV = [
 	{ label: "CONTACT", id: "contact" },
 ] as const;
 
+// Every figure here must match the resume. These four are the AI headline
+// numbers; the publishing-automation numbers live on its card and the ticker.
+// Ranges go in the caption, not the figure: at display size "2.4-2.7s" and
+// "200-300" break at the hyphen and stack into two lines. The figure states
+// the bound the range supports, and the caption gives the exact range.
 export const STATS: Stat[] = [
-	{ v: "96%", k: "setup time removed per publication" },
-	{ v: "58", k: "newsletters running in production" },
-	{ v: "~90%", k: "daily publishing effort removed" },
-	{ v: "5,000+", k: "daily subscribers served" },
+	{ v: "80%", k: "fewer ad-hoc data requests, via a tool-calling analytics agent" },
+	{ v: "95.6%", k: "accuracy on 338 blind requests, 7x faster than a 3B LLM" },
+	{ v: "<2.7s", k: "heard latency (2.4-2.7 s) on a Hinglish voice ordering agent" },
+	{ v: "200+", k: "pages a day (200-300) through a production RAG platform" },
 ];
 
 export const SKILL_WORDS = [
 	"Python",
+	"RAG",
+	"Tool-calling agents",
+	"Voice agents",
+	"Evals",
+	"LoRA fine-tuning",
+	"MCP",
+	"AWS Bedrock",
+	"Azure AI Search",
 	"FastAPI",
 	"React · Next.js",
 	"TypeScript",
-	"LangChain · RAG",
-	"MCP",
 	"Ollama · Local LLMs",
-	"Azure AI Search",
-	"Vector DBs",
-	"Azure",
-	"AWS",
-	"Docker · CI/CD",
-	"Rust",
 	"MongoDB · Postgres",
 ];
 
 export const METRIC_WORDS = [
+	"80% fewer data requests",
+	"95.6% on 338 blind requests",
+	"7x faster on an 8 GB laptop",
+	"2.4-2.7 s voice latency",
+	"32/32 golden set",
+	"25 concurrent calls, 0 errors",
+	"200-300 pages a day",
 	"1 month → 1 day",
-	"~90% analyst effort removed",
-	"58 newsletters",
-	"zero-downtime releases",
-	"5,000+ daily subscribers",
-	"12 sector verticals",
-	"100+ sources monitored",
-	"2 hrs → 15 min",
+	"2 hrs → 10-15 min",
 ];
 
 export const PROJECTS: Project[] = [
 	{
 		idx: "01",
-		name: "GiTrust - Agentic Git CLI",
-		kind: "OPEN SOURCE",
-		stack: "Kev-0.8B (LoRA fine-tune) · Python evals · Rust (AI-assisted)",
-		desc: "Natural-language Git CLI running a fine-tuned, calibrated 0.8B decision model on an 8GB laptop: 93% routing in 0.5 s, against 80% for a 3B language model given its full prompt, and 95.6% on 338 blind-written requests. Every destructive decision is owned by a deterministic gate the model never reaches. Found a truncation bug in my own published baseline and corrected it publicly.",
-		href: "https://github.com/aniketdalvi385/gitrust",
+		name: "Voice AI Ordering Agent",
+		// A use case, never a client: the company behind it is not named anywhere.
+		kind: "PERSONAL · FMCG USE CASE",
+		stack: "AWS Bedrock · Transcribe · Polly · FastAPI · MongoDB · React",
+		desc: "Hinglish voice agent that phones an absent sales rep's shops, takes multi-item orders and saves them only after a read-back and a spoken \"yes\". The LLM acts only through 10 server-validated tools that check quantities, pack size, stock and credit. 2.4-2.7 s heard latency, 32/32 on a golden set of scenarios, 25 concurrent calls with 0 errors in load tests. Designed and costed the AWS scale-out to 5 lakh calls a day.",
+		href: null,
 	},
 	{
 		idx: "02",
 		name: "Mining Intelligence Platform",
-		kind: "CLIENT WORK · NOT PUBLIC",
-		stack: "FastAPI · React · Azure AI Search · Azure Databricks · MongoDB",
-		desc: "AI newsletter platform for an enterprise mining and metals operator. Monitors a dedicated mailbox, ingests industry publications and attachments, indexes them into Azure AI Search, and generates structured newsletters on configurable cadences through a drag-and-drop template builder. Owned end to end: architecture, frontend, backend, auth, permissions, testing.",
+		kind: "PRODUCTION · NOT PUBLIC",
+		stack: "Azure AI Search · RAG · Python · FastAPI · React · MongoDB",
+		desc: "Production RAG for an enterprise mining and metals client. An ingestion pipeline indexes industry publications from monitored mailboxes into Azure AI Search, about 200-300 pages a day, and a generation layer turns them into structured intelligence reports on demand. Owned it end to end, then ran handover, hypercare and production monitoring with the client's stakeholders and their security and infrastructure teams. Live in production; Phase 2 in planning.",
 		href: null,
 	},
 	{
 		idx: "03",
-		name: "GlobalBiz",
-		kind: "PRODUCTION",
-		stack: "FastAPI · Jinja · HubSpot API · MongoDB · AWS",
-		desc: "Editorial intelligence platform monitoring 100+ premium and open sources, running them through dedup, impact scoring and AI summarization into brand-styled briefings across 12 sector verticals. I built the config-driven template engine at the delivery layer: it decouples design from content so a new publication is a configuration rather than an engineering project, and renders pixel-perfect across Outlook and PDF.",
-		href: "https://globalbiz.agrknowledgeai.com/",
+		name: "Natural-Language Analytics Copilot",
+		kind: "INTERNAL · IN USE",
+		stack: "MCP · Tool calling · MongoDB · Redis · Valkey · OCR",
+		desc: "Tool-calling LLM agent that lets business teams query company databases in plain English and get charts and tables back, cutting ad-hoc data requests by 80%. Built the MCP servers behind it for MongoDB, Redis and Valkey, plus a document Q&A bot with OCR.",
+		href: null,
 	},
 	{
 		idx: "04",
-		name: "HubSpot Automation Tool",
-		kind: "INTERNAL · ACTIVE",
-		stack: "Python · FastAPI · HubSpot API · React",
-		desc: "Publishing automation for a 10-person analyst team running 58 newsletters. Upload a document, pick a pod, and it syncs email campaigns and landing pages per configuration. Cut per-pod effort from ~2 hours to 10–15 minutes. Still adding pods and features.",
-		href: null,
+		name: "GiTrust - Natural-Language Git",
+		kind: "OPEN SOURCE",
+		stack: "Kev-0.8B (LoRA fine-tune) · Hugging Face · Python eval harness",
+		desc: "Natural-language Git on a local model: a fine-tuned, temperature-calibrated 0.8B decision model scores 95.6% on 338 blind-written requests and answers in 0.5 s against 3.5 s for a 3B LLM (7x faster) on an 8 GB laptop. Its probability thresholds decide whether to act, ask or refuse, and deterministic guardrails own every destructive operation. Found a bug in my own published baseline and corrected it publicly. Built with Claude Code agents against a 427-test suite.",
+		href: "https://github.com/aniketdalvi385/gitrust",
+		links: [
+			{ label: "Model", href: "https://huggingface.co/AniketDalvi385/gitrust-kev-0.8b" },
+			{ label: "Write-up", href: "/writing/wrong-shape-not-wrong-size" },
+		],
 	},
 	{
 		idx: "05",
-		// PROTOTYPE, not PRODUCTION. The other four cards claim production; this
-		// one has not shipped, and saying so is the point.
-		kind: "PROTOTYPE · NOT PUBLIC",
-		name: "Internal AI Analytics Platform",
-		stack: "Python · FastAPI · MCP · React · MongoDB",
-		desc: "Working prototype of an internal AI analytics platform. Implemented Model Context Protocol integrations across Redis and Valkey, and wrote a small MCP server for MongoDB. Built a database-integrated RAG chatbot answering natural-language queries with charts, tables, and structured insights, and an organisation-level document RAG bot with OCR across multiple document types.",
-		href: null,
+		// Not AI, and deliberately not described as AI: the win was finding the
+		// bottleneck, which was the handoff.
+		name: "Publishing Automation",
+		kind: "PRODUCTION",
+		stack: "Python · FastAPI · Next.js · HubSpot API · Jinja",
+		desc: "The constraint was the handoff, not the writing. I mapped how a 10-person analyst team published 58 newsletters to 5,000+ daily subscribers, proposed a tool, and owned it end to end: it turns an analyst's Word file into HubSpot campaigns and landing pages, cutting per-pod effort from ~2 hours to 10-15 minutes. Also architected the config-driven template engine behind GlobalBiz: 6 reusable templates across 10+ live client newsletters, cutting new-publication setup from ~1 month to 1 day.",
+		href: "https://globalbiz.agrknowledgeai.com/",
 	},
 ];
 
 export const SKILLS = [
+	"RAG Pipelines",
+	"Tool-calling Agents",
+	"Voice Agents · Streaming STT / TTS",
+	"Evals · Golden & Blind Sets · Calibration",
+	"LoRA Fine-tuning · Hugging Face",
+	"MCP",
+	"LangChain",
+	"Ollama · Local LLMs",
+	"Azure AI Search · Vector Search",
+	"AWS Bedrock · Transcribe · Polly",
+	"Azure",
 	"Python",
 	"TypeScript",
 	"Node.js",
-	"Rust",
 	"React / Next.js",
 	"FastAPI · Flask · NestJS",
-	"LangChain",
-	"MCP",
-	"Ollama · Local LLMs",
-	"Evals",
-	"RAG Pipelines",
-	"Azure AI Search",
-	"Weaviate · Pinecone",
-	"Azure",
-	"AWS",
 	"Docker · CI/CD",
 	"MongoDB · Postgres · Redis · Valkey",
 ];
 
 export const ABOUT_FACTS = [
 	{ k: "BASED", v: "Mumbai, India" },
-	{ k: "OPEN TO", v: "Remote · Relocation" },
+	{ k: "OPEN TO", v: "Bengaluru · Pune · Hyderabad · Mumbai · Remote" },
 	{ k: "DOMAINS", v: "Mining & Metals · Pharma · Industrial" },
 	{ k: "LANGUAGES", v: "EN · HI · MR · DE" },
 	{ k: "EDUCATION", v: "BSc CS · 8.14<br>ICLES Motilal Jhunjhunwala College, Vashi, Navi Mumbai" },
@@ -174,21 +190,20 @@ export const ABOUT_FACTS = [
 
 export const EXPERIENCE: Experience[] = [
 	{
-		dates: "APR 2024 — PRESENT",
+		dates: "APR 2024 - PRESENT",
 		company: "AGR Knowledge Services",
-		meta: "AI products & internal platforms · team of 3–4 · Mumbai",
-		role: "Software Engineer",
+		meta: "AI platforms & client delivery · team of 3-4 · Mumbai",
+		role: "SDE 2",
 		points: [
-			"Own systems end to end across the AI product line: architecture, implementation, testing, and deployment. Work across a team of three to four, typically as the engineer accountable for a given platform.",
-			"Run delivery end to end after the build: client handover, hypercare, production monitoring, and analyst onboarding. Work directly with client stakeholders to diagnose issues in live systems, and with their security and infrastructure teams on configuration and hardening.",
-			"Built the config-driven template engine behind the editorial intelligence product line, decoupling design from content so a new publication is a configuration change rather than an engineering project. Cut setup from roughly a month to a day.",
-			"Designed and delivered an end-to-end AI newsletter system for an enterprise mining and metals operator: ingestion pipeline, Azure AI Search indexing, template builder, auth, permissions, and the testing framework. Live in production, Phase 2 in planning.",
-			"Built the working prototype of an internal AI analytics platform: MCP integrations across Redis and Valkey, a small MCP server for MongoDB, and RAG interfaces over both databases and documents.",
-			"Automated the daily publishing workflow for a 10-person analyst team running 58 newsletters, cutting per-pod effort from about two hours to fifteen minutes.",
+			"Designed and delivered a production RAG platform for an enterprise mining and metals client: an ingestion pipeline indexing about 200-300 pages a day into Azure AI Search, and a generation layer that turns them into structured intelligence reports. Owned system design, backend, frontend, auth, permissions and the testing framework. Live in production; Phase 2 in planning.",
+			"Ran delivery after the build: handover, hypercare and production monitoring. Owned technical decisions with client stakeholders and their security and infrastructure teams, and diagnosed live issues with them.",
+			"Built a tool-calling LLM agent that lets business teams query company databases in plain English and get charts and tables back, cutting ad-hoc data requests by 80%. Built the MCP servers behind it for MongoDB, Redis and Valkey, plus an OCR document bot.",
+			"Mapped the analysts' publishing process, proposed a tool and owned it end to end: it turns a Word file into HubSpot campaigns and landing pages for 58 newsletters, cutting per-pod effort from ~2 hours to 10-15 minutes for a 10-person analyst team.",
+			"Architected the config-driven template engine behind GlobalBiz: 6 reusable templates across 10+ live client newsletters, cutting new-publication setup from ~1 month to 1 day.",
 		],
 	},
 	{
-		dates: "SEP 2023 — FEB 2024",
+		dates: "SEP 2023 - FEB 2024",
 		company: "Code-B",
 		meta: "Product studio · AI prototypes for enterprise clients · Mumbai",
 		role: "Software Engineer",
@@ -211,7 +226,7 @@ export const WRITING_TICKER = [
 	"RAG",
 	"LLM tooling",
 	"Automation",
-	"Rust",
+	"Evals",
 	"FastAPI",
 	"Production notes",
 	"Trade-offs",

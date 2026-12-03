@@ -10,17 +10,22 @@ import { SITE } from "../data/site";
 	</style>
 </noscript>
 
+<!-- Every label is painted from `data-t` via ::before, and the counter shows
+     "000" only while empty, so none of it is in the page's text. The markup
+     ships on every homepage load, and parsers that read the HTML were picking
+     up "LOADING" and "000" as page content. -->
 <div id="loader" class="loader" data-loader aria-hidden="true">
 	<div class="loader__top">
 		<span class="loader__brand">
-			<span class="loader__mark">{SITE.initials}</span>{SITE.name.toUpperCase()}
+			<span class="loader__mark" data-t={SITE.initials}></span><span
+				data-t={SITE.name.toUpperCase()}></span>
 		</span>
-		<span>PORTFOLIO — ©{SITE.year}</span>
+		<span data-t={`PORTFOLIO — ©${SITE.year}`}></span>
 	</div>
 
 	<div class="loader__mid">
-		<div class="loader__count" data-count>000</div>
-		<div class="loader__status">LOADING</div>
+		<div class="loader__count" data-count></div>
+		<div class="loader__status" data-t="LOADING"></div>
 	</div>
 
 	<div class="loader__bar"><div class="loader__fill" data-loadfill></div></div>
@@ -53,6 +58,14 @@ import { SITE } from "../data/site";
 	.loader[hidden],
 	:global(html[data-preload]) .loader[hidden] {
 		display: none;
+	}
+
+	.loader [data-t]::before {
+		content: attr(data-t);
+	}
+	/* The script writes the live count as text, which replaces this. */
+	.loader__count:empty::before {
+		content: "000";
 	}
 
 	.loader__top {

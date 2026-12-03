@@ -19,21 +19,19 @@ const endpoint =
 	{/* Each line carries its own inline sketch stroke. Inline rather than a
 	    background image because the reveal animates `stroke-dashoffset`, which
 	    walks along the real path — scaling a background image just stretches a
-	    pre-drawn line. Two different paths so the lines don't look stamped. */}
+	    pre-drawn line. Two different paths so the lines don't look stamped.
+	    No whitespace between the text and its SVG, and no <br> between the two
+	    lines (they break by being blocks): either one put a space into the
+	    page's text, so parsers read the address as "aniketdalvi385 @gmail.com". */}
 	<a class="mailto" href={`mailto:${CONTACT.email}`} data-reveal>
-		<span class="mailto__line">
-			aniketdalvi385
-			<svg class="scribble" viewBox="0 0 300 14" fill="none" aria-hidden="true" preserveAspectRatio="none">
+		<span class="mailto__line">aniketdalvi385<svg class="scribble" viewBox="0 0 300 14" fill="none" aria-hidden="true" preserveAspectRatio="none">
 				<path
 					d="M4 9.5 C 46 5.4, 92 10.8, 138 7.1 S 214 4.2, 252 8.6 S 288 6.4, 296 5.1"
 					stroke="currentColor"
 					stroke-width="2.6"
 					stroke-linecap="round"
 				></path>
-			</svg>
-		</span><br /><span class="mailto__line">
-			@gmail.com
-			<svg class="scribble" viewBox="0 0 300 14" fill="none" aria-hidden="true" preserveAspectRatio="none">
+			</svg></span><span class="mailto__line">@gmail.com<svg class="scribble" viewBox="0 0 300 14" fill="none" aria-hidden="true" preserveAspectRatio="none">
 				<path
 					d="M5 7.6 C 40 11.2, 86 5.6, 130 9.4 S 206 11.4, 246 6.2 S 284 8.4, 295 9.8"
 					stroke="currentColor"
@@ -48,7 +46,7 @@ const endpoint =
 		<div>
 			<p class="eyebrow">/ QUICK CONTACT</p>
 			<p class="blurb">
-				I'm open to full-time roles, and to interesting technical problems generally. Currently in Mumbai, open to remote and relocation.
+				I'm open to full-time roles, and to interesting technical problems generally. Currently in Mumbai, open to roles in Bengaluru, Pune, Hyderabad, Mumbai, or remote.
 				Drop a note and I'll get back quickly.
 			</p>
 			<div class="links">
@@ -56,7 +54,7 @@ const endpoint =
 				<a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
 				<a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
 				<a href={CONTACT.linkedin} target="_blank" rel="noopener">
-					LinkedIn — aniketdalvi385 ↗
+					LinkedIn: aniket-dalvi385 ↗
 				</a>
 				<a href={CONTACT.github} target="_blank" rel="noopener">GitHub ↗</a>
 			</div>
@@ -116,7 +114,7 @@ const endpoint =
 
 			<div class="sent" id="formSent" hidden>
 				<p class="eyebrow">/ MESSAGE SENT</p>
-				<p class="sent__head">Thanks — I'll be in touch soon.</p>
+				<p class="sent__head">Thanks, I'll be in touch soon.</p>
 				<button type="button" class="again" id="sendAgain">Send another</button>
 			</div>
 		</div>
@@ -189,9 +187,12 @@ const endpoint =
 	   wobble holds its shape — the geometry never distorts. It needs the SVG
 	   inline in the document, which is also why `currentColor` resolves here
 	   (inside a data: URI it would not, and would paint black). */
+	/* Block + fit-content: each line breaks without a <br>, and stays as wide as
+	   its own text so the scribble underneath spans exactly the word. */
 	.mailto__line {
 		position: relative;
-		display: inline-block;
+		display: block;
+		width: fit-content;
 	}
 
 	.scribble {
