@@ -192,7 +192,7 @@ export const EXPERIENCE: Experience[] = [
 	{
 		dates: "APR 2024 - PRESENT",
 		company: "AGR Knowledge Services",
-		meta: "AI platforms & client delivery · team of 3-4 · Mumbai",
+		meta: "AI platforms & client delivery · Mumbai",
 		role: "SDE 2",
 		points: [
 			"Designed and delivered a production RAG platform for an enterprise mining and metals client: an ingestion pipeline indexing about 200-300 pages a day into Azure AI Search, and a generation layer that turns them into structured intelligence reports. Owned system design, backend, frontend, auth, permissions and the testing framework. Live in production; Phase 2 in planning.",
