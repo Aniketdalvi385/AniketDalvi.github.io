@@ -238,7 +238,7 @@ export const CONTACT = {
 	phoneHref: "tel:+919404193260",
 	linkedin: "https://linkedin.com/in/aniket-dalvi385",
 	github: "https://github.com/aniketdalvi385",
-	resume: "https://drive.google.com/file/d/1kFnIwQ66xeQLsSSeer9UQ28Xq-GpjMoG/view",
+	resume: "https://drive.google.com/file/d/1VdGjXPCUqD5plKUoDL4P6-YWc9Jw_92d/view",
 } as const;
 
 /**
